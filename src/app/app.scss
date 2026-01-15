@@ -1,0 +1,33 @@
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ecurie-name {
+  font-size: 8px;
+  color: #7bc96f;
+}
+
+.budget {
+  font-size: 8px;
+  color: #f0d98a;
+}
+
+.nav-btn {
+  text-decoration: none;
+  font-size: 8px;
+  padding: 8px 12px;
+}
+
+@media (max-width: 900px) {
+  .game-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .game-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

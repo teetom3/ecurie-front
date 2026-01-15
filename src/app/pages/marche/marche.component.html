@@ -1,0 +1,99 @@
+<div class="marche-container">
+  <div class="marche-header">
+    <h1 class="page-title">🏪 Marché aux Chevaux</h1>
+    <button class="pixel-btn-primary" (click)="refreshMarche()">🔄 Rafraîchir</button>
+  </div>
+
+  @if (message) {
+    <div class="pixel-alert" [class]="messageType">{{ message }}</div>
+  }
+
+  @if (loading) {
+    <div class="loading">
+      <p>Recherche de chevaux...</p>
+      <span class="animate-bounce">🐴</span>
+    </div>
+  }
+
+  <div class="pixel-grid">
+    @for (animal of animauxMarche; track animal.nom) {
+      <div class="pixel-card horse-card">
+        <div class="horse-card-header">
+          <span class="horse-sprite-market">{{ getRaceEmoji(animal.race) }}</span>
+          <div class="horse-title">
+            <h3>{{ animal.nom }}</h3>
+            <span class="horse-race">{{ animal.race }}</span>
+          </div>
+        </div>
+
+        <div class="horse-info-grid">
+          <div class="info-item">
+            <span class="info-label">Âge</span>
+            <span class="info-value">{{ animal.age }} ans</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Poids</span>
+            <span class="info-value">{{ animal.poids }} kg</span>
+          </div>
+        </div>
+
+        <div class="stats-preview">
+          <h4 class="stats-title">Aptitudes</h4>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span class="mini-label">🏃</span>
+              <div class="mini-bar">
+                <div class="mini-fill speed" [style.width.%]="animal.vitesse"></div>
+              </div>
+              <span class="mini-value">{{ animal.vitesse }}</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">💪</span>
+              <div class="mini-bar">
+                <div class="mini-fill endurance" [style.width.%]="animal.endurance"></div>
+              </div>
+              <span class="mini-value">{{ animal.endurance }}</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">🎯</span>
+              <div class="mini-bar">
+                <div class="mini-fill agility" [style.width.%]="animal.agilite"></div>
+              </div>
+              <span class="mini-value">{{ animal.agilite }}</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">🎩</span>
+              <div class="mini-bar">
+                <div class="mini-fill dressage" [style.width.%]="animal.dressage"></div>
+              </div>
+              <span class="mini-value">{{ animal.dressage }}</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">🦘</span>
+              <div class="mini-bar">
+                <div class="mini-fill jump" [style.width.%]="animal.saut"></div>
+              </div>
+              <span class="mini-value">{{ animal.saut }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rating">
+          {{ getStatRating(getTotalStats(animal)) }}
+        </div>
+
+        <div class="horse-footer">
+          <div class="pixel-price">{{ animal.prixAchat | number:'1.0-0' }}</div>
+          <button class="pixel-btn-secondary" (click)="acheter(animal)">Acheter</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (animauxMarche.length === 0 && !loading) {
+    <div class="empty-market">
+      <p>Le marché est vide...</p>
+      <button class="pixel-btn-primary" (click)="refreshMarche()">Chercher des chevaux</button>
+    </div>
+  }
+</div>

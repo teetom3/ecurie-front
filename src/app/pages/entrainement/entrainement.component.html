@@ -1,0 +1,115 @@
+<div class="entrainement-container">
+  <h1 class="page-title">🏋️ Centre d'Entraînement</h1>
+
+  @if (message) {
+    <div class="pixel-alert" [class]="messageType">{{ message }}</div>
+  }
+
+  <div class="entrainement-layout">
+    <!-- Sélection du cheval -->
+    <div class="horse-selector">
+      <div class="pixel-card">
+        <div class="pixel-card-header">Choisir un cheval ({{ animaux.length }})</div>
+
+        @if (loading) {
+          <p class="loading-text">Chargement...</p>
+        }
+
+        @if (animaux.length === 0 && !loading) {
+          <p class="empty-text">Aucun cheval disponible</p>
+        }
+
+        <div class="horse-list">
+          @for (animal of animaux; track animal.id) {
+            <div
+              class="horse-select-item"
+              [class.selected]="selectedAnimal?.id === animal.id"
+              [class.tired]="animal.fatigue < 20"
+              (click)="selectAnimal(animal)"
+            >
+              <span class="horse-emoji">{{ getRaceEmoji(animal.race) }}</span>
+              <div class="horse-select-info">
+                <span class="horse-select-name">{{ animal.nom }}</span>
+                <div class="energy-mini">
+                  <span>⚡</span>
+                  <div class="energy-bar-mini">
+                    <div class="energy-fill" [style.width.%]="animal.fatigue"></div>
+                  </div>
+                  <span>{{ animal.fatigue }}</span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Stats du cheval sélectionné -->
+      @if (selectedAnimal) {
+        <div class="pixel-card selected-stats">
+          <div class="pixel-card-header">{{ selectedAnimal.nom }}</div>
+          <div class="current-stats">
+            <div class="stat-mini">
+              <span>🏃 Vitesse</span>
+              <span class="stat-val">{{ selectedAnimal.vitesse }}</span>
+            </div>
+            <div class="stat-mini">
+              <span>💪 Endurance</span>
+              <span class="stat-val">{{ selectedAnimal.endurance }}</span>
+            </div>
+            <div class="stat-mini">
+              <span>🎯 Agilité</span>
+              <span class="stat-val">{{ selectedAnimal.agilite }}</span>
+            </div>
+            <div class="stat-mini">
+              <span>🎩 Dressage</span>
+              <span class="stat-val">{{ selectedAnimal.dressage }}</span>
+            </div>
+            <div class="stat-mini">
+              <span>🦘 Saut</span>
+              <span class="stat-val">{{ selectedAnimal.saut }}</span>
+            </div>
+          </div>
+          <div class="energy-display">
+            <span>⚡ Énergie: {{ selectedAnimal.fatigue }}/100</span>
+            <div class="pixel-progress">
+              <div class="pixel-progress-bar fatigue" [style.width.%]="selectedAnimal.fatigue"></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Grille d'entraînements -->
+    <div class="trainings-section">
+      <div class="pixel-card">
+        <div class="pixel-card-header">Entraînements disponibles</div>
+
+        @if (!selectedAnimal) {
+          <p class="select-horse-message">← Sélectionnez un cheval pour commencer</p>
+        }
+
+        <div class="trainings-grid">
+          @for (training of trainings; track training.name) {
+            <div
+              class="training-card"
+              [class.disabled]="!canTrain(training)"
+              [class.in-progress]="trainingInProgress"
+              (click)="doTraining(training)"
+            >
+              <div class="training-icon">{{ training.icon }}</div>
+              <div class="training-info">
+                <h4 class="training-name">{{ training.name }}</h4>
+                <p class="training-desc">{{ training.description }}</p>
+                <p class="training-effect">{{ training.effect }}</p>
+              </div>
+              <div class="training-cost">
+                <span class="cost-label">Énergie</span>
+                <span class="cost-value">-{{ training.fatigueCost }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,180 @@
+.marche-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.marche-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: 20px;
+  color: #5fcde4;
+  text-shadow: 2px 2px 0 #1a1c2c;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+
+  p {
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+
+  span {
+    font-size: 48px;
+  }
+}
+
+// Cartes chevaux
+.horse-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.horse-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.horse-sprite-market {
+  width: 64px;
+  height: 64px;
+  background: #3a3d4a;
+  border: 3px solid #4a4d5a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.horse-title {
+  h3 {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .horse-race {
+    font-size: 8px;
+    color: #888;
+  }
+}
+
+.horse-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  background: #1a1c2c;
+  padding: 8px;
+  border: 2px solid #4a4d5a;
+}
+
+.info-label {
+  font-size: 6px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.info-value {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+// Mini stats
+.stats-preview {
+  margin-bottom: 16px;
+}
+
+.stats-title {
+  font-size: 8px;
+  margin-bottom: 8px;
+  color: #f7b731;
+  text-transform: uppercase;
+}
+
+.mini-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-label {
+  width: 20px;
+  font-size: 12px;
+}
+
+.mini-bar {
+  flex: 1;
+  height: 8px;
+  background: #1a1c2c;
+  border: 2px solid #4a4d5a;
+  overflow: hidden;
+}
+
+.mini-fill {
+  height: 100%;
+  transition: width 0.3s;
+
+  &.speed { background: #3498db; }
+  &.endurance { background: #27ae60; }
+  &.agility { background: #e74c3c; }
+  &.dressage { background: #9b59b6; }
+  &.jump { background: #1abc9c; }
+}
+
+.mini-value {
+  width: 24px;
+  font-size: 8px;
+  text-align: right;
+}
+
+.rating {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.horse-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 2px solid #4a4d5a;
+}
+
+.empty-market {
+  text-align: center;
+  padding: 60px;
+
+  p {
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: #888;
+  }
+}

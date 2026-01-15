@@ -1,0 +1,34 @@
+<div class="game-container">
+  @if (isLoggedIn()) {
+    <header class="game-header">
+      <div class="header-left">
+        <span class="game-title">🏇 Mon Écurie</span>
+        @if (getNomEcurie()) {
+          <span class="ecurie-name">{{ getNomEcurie() }}</span>
+        }
+        @if (loadingBudget) {
+          <span class="budget">Budget: ...</span>
+        } @else if (budget !== null) {
+          <span class="budget">Budget: {{ budget | number:'1.0-2' }}</span>
+        }
+      </div>
+
+      <nav class="game-nav">
+        <a routerLink="/ecurie" class="pixel-btn-primary nav-btn">🏠 Écurie</a>
+        <a routerLink="/marche" class="pixel-btn-warning nav-btn">🏪 Marché</a>
+        <a routerLink="/entrainement" class="pixel-btn-secondary nav-btn">🏋️ Entraînement</a>
+        <button class="pixel-btn-danger nav-btn" (click)="logout()">🚪 Quitter</button>
+      </nav>
+    </header>
+  }
+
+  <main class="game-content">
+    <router-outlet />
+  </main>
+
+  @if (isLoggedIn()) {
+    <footer class="game-footer">
+      <span>Mon Écurie - Jeu de gestion équestre en pixel art</span>
+    </footer>
+  }
+</div>

@@ -1,0 +1,147 @@
+<div class="ecurie-container">
+  <h1 class="page-title">🏠 Mon Écurie</h1>
+
+  @if (message) {
+    <div class="pixel-alert" [class]="messageType">{{ message }}</div>
+  }
+
+  @if (loading) {
+    <div class="loading">Chargement...</div>
+  }
+
+  <div class="ecurie-layout">
+    <!-- Liste des chevaux -->
+    <div class="horses-list">
+      <div class="pixel-card">
+        <div class="pixel-card-header">Mes Chevaux ({{ animaux.length }})</div>
+
+        @if (animaux.length === 0) {
+          <p class="empty-message">Aucun cheval... Visitez le marché !</p>
+        }
+
+        @for (animal of animaux; track animal.id) {
+          <div
+            class="horse-item"
+            [class.selected]="selectedAnimal?.id === animal.id"
+            (click)="selectAnimal(animal)"
+          >
+            <div class="horse-sprite">{{ getRaceEmoji(animal.race) }}</div>
+            <div class="horse-info">
+              <div class="horse-name">{{ animal.nom }}</div>
+              <div class="horse-race">{{ animal.race }}</div>
+            </div>
+            <div class="horse-quick-stats">
+              <span class="quick-stat" [class.low]="animal.sante < 30">❤️{{ animal.sante }}</span>
+              <span class="quick-stat" [class.low]="animal.fatigue < 20">⚡{{ animal.fatigue }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Détails du cheval sélectionné -->
+    <div class="horse-details">
+      @if (selectedAnimal) {
+        <div class="pixel-card">
+          <div class="pixel-card-header">{{ selectedAnimal.nom }}</div>
+
+          <div class="detail-section">
+            <div class="horse-sprite-large">{{ getRaceEmoji(selectedAnimal.race) }}</div>
+            <div class="horse-meta">
+              <p><strong>Race:</strong> {{ selectedAnimal.race }}</p>
+              <p><strong>Âge:</strong> {{ selectedAnimal.age }} ans</p>
+              <p><strong>Poids:</strong> {{ selectedAnimal.poids }} kg</p>
+            </div>
+          </div>
+
+          <!-- Stats de vie -->
+          <h3 class="section-title">État</h3>
+          <div class="stats-section">
+            <div class="stat-row">
+              <span class="stat-label">❤️ Santé</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar health" [style.width.%]="selectedAnimal.sante"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.sante }}/100</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">🍎 Faim</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar hunger" [style.width.%]="selectedAnimal.faim"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.faim }}/100</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">⚡ Énergie</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar fatigue" [style.width.%]="selectedAnimal.fatigue"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.fatigue }}/100</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">😊 Bonheur</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar happiness" [style.width.%]="selectedAnimal.bonheur"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.bonheur }}/100</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aptitudes -->
+          <h3 class="section-title">Aptitudes</h3>
+          <div class="stats-section">
+            <div class="stat-row">
+              <span class="stat-label">🏃 Vitesse</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar speed" [style.width.%]="selectedAnimal.vitesse"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.vitesse }}/100</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">💪 Endurance</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar endurance" [style.width.%]="selectedAnimal.endurance"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.endurance }}/100</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">🎯 Agilité</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar agility" [style.width.%]="selectedAnimal.agilite"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.agilite }}/100</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">🎩 Dressage</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar dressage" [style.width.%]="selectedAnimal.dressage"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.dressage }}/100</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">🦘 Saut</span>
+              <div class="pixel-progress">
+                <div class="pixel-progress-bar jump" [style.width.%]="selectedAnimal.saut"></div>
+                <span class="pixel-progress-text">{{ selectedAnimal.saut }}/100</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <h3 class="section-title">Actions</h3>
+          <div class="actions-grid">
+            <button class="pixel-btn-secondary" (click)="nourrir()">🍎 Nourrir</button>
+            <button class="pixel-btn-primary" (click)="dormir()">😴 Dormir</button>
+            <button class="pixel-btn-warning" (click)="jouer()">🎾 Jouer</button>
+            <button class="pixel-btn-danger" (click)="soigner()">💊 Soigner</button>
+          </div>
+        </div>
+      } @else {
+        <div class="pixel-card">
+          <div class="pixel-card-header">Sélectionnez un cheval</div>
+          <p class="empty-message">Cliquez sur un cheval pour voir ses détails</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

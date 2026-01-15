@@ -1,0 +1,239 @@
+.entrainement-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 20px;
+  color: #5fcde4;
+  text-shadow: 2px 2px 0 #1a1c2c;
+}
+
+.entrainement-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Sélecteur de cheval
+.horse-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.horse-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.horse-select-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #1a1c2c;
+  border: 2px solid #4a4d5a;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #5fcde4;
+  }
+
+  &.selected {
+    border-color: #7bc96f;
+    background: #2a3a2a;
+  }
+
+  &.tired {
+    opacity: 0.6;
+
+    .horse-emoji {
+      filter: grayscale(50%);
+    }
+  }
+}
+
+.horse-emoji {
+  font-size: 24px;
+}
+
+.horse-select-info {
+  flex: 1;
+}
+
+.horse-select-name {
+  font-size: 10px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.energy-mini {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+}
+
+.energy-bar-mini {
+  width: 60px;
+  height: 6px;
+  background: #1a1c2c;
+  border: 1px solid #4a4d5a;
+}
+
+.energy-fill {
+  height: 100%;
+  background: #9b59b6;
+}
+
+.loading-text, .empty-text {
+  text-align: center;
+  padding: 20px;
+  font-size: 10px;
+  color: #888;
+}
+
+// Stats du cheval sélectionné
+.selected-stats {
+  .pixel-card-header {
+    font-size: 12px;
+  }
+}
+
+.current-stats {
+  margin-bottom: 16px;
+}
+
+.stat-mini {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 8px;
+  border-bottom: 1px solid #3a3d4a;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.stat-val {
+  font-size: 10px;
+  color: #7bc96f;
+}
+
+.energy-display {
+  margin-top: 12px;
+
+  > span {
+    font-size: 8px;
+    display: block;
+    margin-bottom: 8px;
+  }
+}
+
+// Grille d'entraînements
+.trainings-section {
+  .pixel-card {
+    min-height: 400px;
+  }
+}
+
+.select-horse-message {
+  text-align: center;
+  padding: 40px;
+  font-size: 12px;
+  color: #888;
+}
+
+.trainings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.training-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #1a1c2c;
+  border: 3px solid #4a4d5a;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(.disabled) {
+    border-color: #5fcde4;
+    transform: scale(1.02);
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &.in-progress {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}
+
+.training-icon {
+  width: 48px;
+  height: 48px;
+  background: #3a3d4a;
+  border: 2px solid #4a4d5a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.training-info {
+  flex: 1;
+}
+
+.training-name {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.training-desc {
+  font-size: 8px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.training-effect {
+  font-size: 8px;
+  color: #7bc96f;
+}
+
+.training-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  background: #2a2d3a;
+  border: 2px solid #4a4d5a;
+}
+
+.cost-label {
+  font-size: 6px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.cost-value {
+  font-size: 12px;
+  color: #ef4565;
+}

@@ -1,0 +1,64 @@
+<div class="login-container">
+  <div class="login-card pixel-card">
+    <div class="pixel-card-header">
+      🐴 {{ isLogin ? 'Connexion' : 'Inscription' }}
+    </div>
+
+    <div class="game-logo">
+      <span class="logo-emoji">🏇</span>
+      <h1 class="logo-title">Mon Écurie</h1>
+      <p class="logo-subtitle">Jeu de gestion équestre</p>
+    </div>
+
+    @if (message) {
+      <div class="pixel-alert" [class]="messageType">{{ message }}</div>
+    }
+
+    <div class="form-group">
+      <label>📧 Email</label>
+      <input
+        type="email"
+        class="pixel-input"
+        [(ngModel)]="email"
+        placeholder="votre@email.com"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>🔒 Mot de passe</label>
+      <input
+        type="password"
+        class="pixel-input"
+        [(ngModel)]="password"
+        placeholder="••••••••"
+      />
+    </div>
+
+    @if (!isLogin) {
+      <div class="form-group">
+        <label>🏠 Nom de l'écurie</label>
+        <input
+          type="text"
+          class="pixel-input"
+          [(ngModel)]="nomEcurie"
+          placeholder="Les Écuries du Soleil"
+        />
+      </div>
+    }
+
+    <button
+      class="pixel-btn-primary submit-btn"
+      (click)="submit()"
+      [disabled]="loading"
+    >
+      {{ loading ? 'Chargement...' : (isLogin ? 'Entrer' : 'Créer mon écurie') }}
+    </button>
+
+    <div class="toggle-mode">
+      <span>{{ isLogin ? 'Pas encore de compte ?' : 'Déjà un compte ?' }}</span>
+      <button class="link-btn" (click)="toggleMode()">
+        {{ isLogin ? 'S\'inscrire' : 'Se connecter' }}
+      </button>
+    </div>
+  </div>
+</div>
